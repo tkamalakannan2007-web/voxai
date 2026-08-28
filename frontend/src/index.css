@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #12161f;
+  --surface: #161b26;
+  --surface-raised: #1b2230;
+  --surface-inset: #0e121a;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #3b82f6;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --border-subtle: #242d3e;
+  
+  --shadow-raised: 6px 6px 14px #0a0d13, -6px -6px 14px #1a2333;
+  --shadow-inset: inset 4px 4px 8px #090c12, inset -4px -4px 8px #1b2434;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* Custom Neumorphic Component Classes */
+.neu-card {
+  background-color: var(--surface);
+  box-shadow: var(--shadow-raised);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 1rem;
+}
+
+.neu-inset {
+  background-color: var(--surface-inset);
+  box-shadow: var(--shadow-inset);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 0.75rem;
+}
+
+.neu-button {
+  background-color: var(--surface-raised);
+  box-shadow: 4px 4px 10px #0a0d13, -4px -4px 10px #1a2333;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.2s ease;
+}
+
+.neu-button:hover {
+  box-shadow: 6px 6px 14px #0a0d13, -6px -6px 14px #1a2333;
+  filter: brightness(1.08);
+}
+
+.neu-button:active {
+  box-shadow: inset 3px 3px 6px #090c12, inset -3px -3px 6px #1b2434;
+  transform: translateY(1px);
+}
+
+.neu-input {
+  background-color: var(--surface-inset);
+  box-shadow: var(--shadow-inset);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.neu-input:focus {
+  border-color: var(--accent);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-inset);
+}
+::-webkit-scrollbar-thumb {
+  background: #2a3548;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}

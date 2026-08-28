@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: voxshield-postgres
+    environment:
+      POSTGRES_USER: voxshield
+      POSTGRES_PASSWORD: voxshield_secret
+      POSTGRES_DB: voxshield_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voxshield -d voxshield_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: voxshield-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://voxshield:voxshield_secret@postgres:5432/voxshield_db
+      - ENVIRONMENT=production
+      - CORS_ORIGINS=["http://localhost:5173", "http://localhost:80", "http://localhost"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./models:/app/models
+      - ./uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/system/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: voxshield-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
