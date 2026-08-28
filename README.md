@@ -126,3 +126,4 @@ python ml/contract_check.py
 ## ⚖ Ethics & Safety
 
 VoxShield AI is strictly designed for **defensive voice security, authentication, and forensic detection**. It does not generate synthetic voices or facilitate social engineering attacks.
+
